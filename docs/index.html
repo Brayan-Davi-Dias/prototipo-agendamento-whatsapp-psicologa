@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento Psicologia via WhatsApp — Demonstração</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div><span class="logo">Dra. [Nome da psicóloga]</span><br><small>Agende sua consulta pelo WhatsApp — sem precisar ligar</small></div>
+  <nav><button class="nav-btn" data-aba="agendar">Agendar</button><button class="nav-btn" data-aba="agenda">Agenda da psicóloga</button></nav>
+</header>
+<div class="banner">Demonstração visual — sem backend. Os agendamentos aqui são simulados e não saem desta página.</div>
+<main class="container">
+
+  <section id="aba-agendar" class="card">
+    <h1>Agendar consulta</h1>
+    <p>Escolha o tipo de atendimento, a data e o horário. Só aparecem os horários livres. Depois é só confirmar pelo WhatsApp.</p>
+    <p><span class="tag">Primeira consulta — R$ 150,00*</span> <span class="tag">Retorno — R$ 120,00*</span> <span class="tag">Sessão de 50 min</span> <span class="tag">Seg–sex, 9h–18h</span></p>
+    <p class="muted">*Valores de exemplo.</p>
+    <form id="form-agendar">
+      <label for="nome">Seu nome</label>
+      <input id="nome" required placeholder="Ex.: Ana Exemplo" autocomplete="name">
+      <label for="whatsapp">Seu WhatsApp</label>
+      <input id="whatsapp" required placeholder="(11) 98800-0000" autocomplete="tel">
+      <label for="tipo">Tipo de atendimento</label>
+      <select id="tipo"><option value="primeira">Primeira consulta — R$ 150,00</option><option value="retorno">Retorno — R$ 120,00</option></select>
+      <label for="modalidade">Como prefere?</label>
+      <select id="modalidade"><option value="presencial">Presencial</option><option value="online">Online</option></select>
+      <label for="data">Data</label>
+      <input id="data" type="date" required>
+      <label>Horário disponível</label>
+      <div id="horarios" class="horarios"><p class="muted">Escolha uma data para ver os horários livres.</p></div>
+      <p id="msg" class="erro"></p>
+      <button class="btn" type="submit">Agendar e confirmar no WhatsApp</button>
+    </form>
+    <div id="confirmacao" class="card ok" hidden>
+      <h2>Consulta criada como pendente!</h2>
+      <p id="resumo"></p>
+      <a id="link-wa" class="btn btn-wa" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a>
+      <p class="muted">Na demonstração, o link usa o número de exemplo 5511999999999. A psicóloga confirma o horário assim que receber sua mensagem.</p>
+    </div>
+  </section>
+
+  <section id="aba-agenda" class="card" hidden>
+    <h1>Agenda da psicóloga (simulada)</h1>
+    <p class="muted">É assim que a psicóloga vê os agendamentos e confirma, cancela ou conclui cada consulta. Os agendamentos que você fizer na aba "Agendar" aparecem aqui como pendentes.</p>
+    <div class="tabela"><table>
+      <thead><tr><th>Data</th><th>Hora</th><th>Paciente</th><th>Tipo</th><th>Modalidade</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="lista-agenda"></tbody>
+    </table></div>
+  </section>
+
+  <p class="muted centro">Protótipo de Brayan Davi — Flask + SQLite no <a href="https://github.com/Brayan-Davi-Dias/prototipo-agendamento-whatsapp-psicologa" target="_blank" rel="noopener">repositório do projeto</a>. Nomes e valores fictícios.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

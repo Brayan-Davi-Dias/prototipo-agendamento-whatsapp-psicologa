@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block titulo %}Agenda{% endblock %}{% block conteudo %}
+<h1>Agenda</h1>
+<p class="muted">Hoje: {{ hoje }}. A psicóloga confirma, cancela ou conclui cada consulta aqui.</p>
+<div class="card"><div class="tabela"><table>
+<thead><tr><th>Data</th><th>Hora</th><th>Paciente</th><th>WhatsApp</th><th>Tipo</th><th>Modalidade</th><th>Status</th><th>Ações</th></tr></thead>
+<tbody>{% for c in consultas %}<tr>
+<td>{{ c.data }}</td><td>{{ c.hora }}</td><td>{{ c.paciente }}</td><td>{{ c.whatsapp }}</td>
+<td>{{ 'Primeira consulta' if c.tipo=='primeira' else 'Retorno' }}</td>
+<td>{{ 'Presencial' if c.modalidade=='presencial' else 'Online' }}</td>
+<td><span class="tag">{{ c.status }}</span></td>
+<td class="acoes">
+<button class="btn btn-sm" onclick="mudarStatus({{ c.id }},'confirmado')">Confirmar</button>
+<button class="btn btn-sm" onclick="mudarStatus({{ c.id }},'concluido')">Concluir</button>
+<button class="btn btn-sm btn-perigo" onclick="mudarStatus({{ c.id }},'cancelado')">Cancelar</button>
+</td></tr>{% else %}<tr><td colspan="8">Nenhuma consulta a partir de hoje.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

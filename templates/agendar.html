@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendar consulta — {{ psicologa }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header class="topo"><div><span class="logo">{{ psicologa }}</span><br><small>Agende sua consulta pelo WhatsApp — sem precisar ligar</small></div>
+<nav><a href="/login">Área da psicóloga</a></nav></header>
+<main class="container">
+  <div class="card">
+    <h1>Agendar consulta</h1>
+    <p>Escolha o tipo de atendimento, a data e o horário. Só aparecem os horários livres. Depois é só confirmar pelo WhatsApp.</p>
+    <p><span class="tag">Primeira consulta — R$ {{ "%.2f"|format(preco_primeira) }}*</span>
+       <span class="tag">Retorno — R$ {{ "%.2f"|format(preco_retorno) }}*</span>
+       <span class="tag">Sessão de {{ duracao }} min</span>
+       <span class="tag">Seg–sex, 9h–18h</span></p>
+    <p class="muted">*Valores de exemplo — a psicóloga confirma o valor no WhatsApp.</p>
+    <form id="form-agendar">
+      <label for="nome">Seu nome</label>
+      <input id="nome" required placeholder="Ex.: Ana Exemplo" autocomplete="name">
+      <label for="whatsapp">Seu WhatsApp</label>
+      <input id="whatsapp" required placeholder="(11) 98800-0000" autocomplete="tel">
+      <label for="email">E-mail (opcional)</label>
+      <input id="email" type="email" placeholder="voce@email.com">
+      <label for="tipo">Tipo de atendimento</label>
+      <select id="tipo"><option value="primeira">Primeira consulta — R$ {{ "%.2f"|format(preco_primeira) }}</option>
+      <option value="retorno">Retorno — R$ {{ "%.2f"|format(preco_retorno) }}</option></select>
+      <label for="modalidade">Como prefere?</label>
+      <select id="modalidade"><option value="presencial">Presencial</option><option value="online">Online</option></select>
+      <label for="data">Data</label>
+      <input id="data" type="date" required>
+      <label>Horário disponível</label>
+      <div id="horarios" class="horarios"><p class="muted">Escolha uma data para ver os horários livres.</p></div>
+      <p id="msg" class="erro"></p>
+      <button class="btn" type="submit">Agendar e confirmar no WhatsApp</button>
+    </form>
+    <div id="confirmacao" class="card ok" hidden>
+      <h2>Consulta criada como pendente!</h2>
+      <p id="resumo"></p>
+      <a id="link-wa" class="btn btn-wa" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a>
+      <p class="muted">A psicóloga confirma o horário assim que receber sua mensagem.</p>
+    </div>
+  </div>
+</main>
+<script>const HORARIOS = {{ horarios|tojson }};</script>
+<script src="{{ url_for('static', filename='js/agendar.js') }}"></script></body></html>

@@ -1,0 +1,57 @@
+/* Agendamento Psicologia via WhatsApp — visual escuro minimalista (preto + azul) */
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#0a0e14;color:#e8ecf1;overflow-x:hidden}
+a{color:#5aa2ff}
+.topo{background:#0d1526;border-bottom:1px solid #1e2c44;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.topo nav a{color:#cfe0ff;margin:0 8px;text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:#111a2b;border:1px solid #1e2c44;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.4);margin-bottom:16px}
+.card.ok{border-color:#1f7a4d;background:#0f2418}
+.btn{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#1d4ed8}
+.btn-sm{padding:8px 12px;margin:2px}
+.btn-perigo{background:#b91c1c}
+.btn-perigo:hover{background:#991b1b}
+.btn-wa{background:#22c55e;color:#062b16}
+.btn-wa:hover{background:#16a34a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.metrica{background:#152238;border:1px solid #1e2c44;border-radius:10px;padding:16px}
+.metrica b{font-size:28px;display:block;color:#5aa2ff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #1e2c44;text-align:left}
+input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #2b3d5c;border-radius:8px;background:#0d1526;color:#e8ecf1}
+input::placeholder{color:#7d8aa0}
+.login-wrap{max-width:420px;margin:60px auto}
+.logo{font-size:26px;font-weight:bold}
+.tag{display:inline-block;background:#1e3a8a;color:#bfdbfe;border-radius:20px;padding:2px 10px;font-size:12px;margin:2px}
+.erro{color:#f87171}
+.muted{color:#8b98ad}
+.centro{text-align:center}
+.horarios{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.horarios button{background:#152238;color:#e8ecf1;border:1px solid #2b3d5c;border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px}
+.horarios button:hover{border-color:#2563eb}
+.horarios button.selecionado{background:#2563eb;border-color:#2563eb;color:#fff}
+.acoes{white-space:nowrap}
+
+/* Responsivo — mobile */
+.tabela{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabela table{min-width:560px}
+@media(max-width:768px){
+.topo{padding:12px 16px}
+.topo nav{margin-top:8px}
+.topo nav a{display:inline-block;padding:10px 8px;min-height:44px}
+.container{margin:16px auto}
+.card{padding:16px}
+th,td{padding:8px;white-space:nowrap}
+.btn{min-height:44px;padding:12px 16px}
+input,select,textarea{padding:12px;font-size:16px}
+.login-wrap{margin:32px auto}
+.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.metrica b{font-size:24px}
+}
+@media(max-width:480px){
+.logo{font-size:22px}
+.card{padding:14px}
+h1{font-size:20px}
+}

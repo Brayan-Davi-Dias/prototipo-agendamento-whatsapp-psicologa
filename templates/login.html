@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — {{ psicologa }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="login-wrap"><div class="card centro">
+<h1 class="logo">Área da psicóloga</h1><p class="muted">{{ psicologa }}</p>
+<form id="form-login">
+<label for="id">Usuário</label><input id="id" required placeholder="admin" autocomplete="username">
+<label for="senha">Senha</label><input id="senha" type="password" required placeholder="••••••••" autocomplete="current-password">
+<p id="msg" class="erro"></p>
+<button class="btn" type="submit">Entrar</button>
+</form>
+<p class="muted">Demo: usuário <b>admin</b> / senha <b>admin123</b></p>
+<p><a href="/">← Voltar para a página de agendamento</a></p>
+</div></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block titulo %}Painel{% endblock %}{% block conteudo %}
+<h1>Painel</h1>
+<div class="grid" id="metricas">
+  <div class="metrica"><b id="m-hoje">–</b>consultas hoje</div>
+  <div class="metrica"><b id="m-pacientes">–</b>pacientes</div>
+  <div class="metrica"><b id="m-mes">–</b>consultas no mês</div>
+  <div class="metrica"><b id="m-pendentes">–</b>aguardando confirmação</div>
+</div>
+<div class="card"><h2>Próximos agendamentos</h2><div class="tabela"><table>
+<thead><tr><th>Data</th><th>Hora</th><th>Paciente</th><th>Tipo</th><th>Modalidade</th><th>Status</th></tr></thead>
+<tbody id="proximas"><tr><td colspan="6">Carregando…</td></tr></tbody></table></div>
+<p><a class="btn" href="/agenda">Ver agenda completa</a> <a class="btn" href="/">Página pública de agendamento</a></p></div>
+<script>carregarResumo();</script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block titulo %}Pacientes{% endblock %}{% block conteudo %}
+<h1>Pacientes</h1>
+<div class="card"><h2>Novo paciente</h2>
+<form id="form-paciente">
+<input id="p-nome" placeholder="Nome" required>
+<input id="p-whatsapp" placeholder="WhatsApp — ex.: (11) 98800-0000" required>
+<input id="p-email" type="email" placeholder="E-mail (opcional)">
+<input id="p-obs" placeholder="Observações (opcional)">
+<p id="p-msg" class="erro"></p>
+<button class="btn" type="submit">Cadastrar paciente</button>
+</form></div>
+<div class="card"><div class="tabela"><table>
+<thead><tr><th>Nome</th><th>WhatsApp</th><th>E-mail</th><th>Observações</th><th>Ações</th></tr></thead>
+<tbody>{% for p in pacientes %}<tr>
+<td>{{ p.nome }}</td><td>{{ p.whatsapp }}</td><td>{{ p.email or '—' }}</td><td>{{ p.observacoes or '—' }}</td>
+<td><button class="btn btn-sm btn-perigo" onclick="excluirPaciente({{ p.id }})">Excluir</button></td>
+</tr>{% else %}<tr><td colspan="5">Nenhum paciente cadastrado.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+<script>
+document.getElementById('form-paciente').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await fetch('/api/pacientes', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({nome: document.getElementById('p-nome').value,
+      whatsapp: document.getElementById('p-whatsapp').value,
+      email: document.getElementById('p-email').value,
+      observacoes: document.getElementById('p-obs').value})});
+  if (r.ok) location.reload();
+  else document.getElementById('p-msg').textContent = (await r.json()).erro || 'Erro ao cadastrar.';
+});
+</script>
+{% endblock %}

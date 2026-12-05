@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block titulo %}Painel{% endblock %} — Agendamento Psicologia</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header class="topo"><div><span class="logo">Psicologia — Agendamento</span><br><small>{{ psicologa }}</small></div>
+<nav><a href="/dashboard">Painel</a><a href="/agenda">Agenda</a><a href="/consultas">Consultas</a><a href="/pacientes">Pacientes</a><a href="/" target="_blank">Página pública</a><a href="/login" onclick="fetch('/api/logout',{method:'POST'})">Sair</a></nav></header>
+<main class="container">{% block conteudo %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>
